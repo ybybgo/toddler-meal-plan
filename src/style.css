@@ -1,0 +1,126 @@
+/* Layout: 맨 위 식단표(어린이집 식단표 모양) → 오늘 살 것(장보기 2번, 오늘/다음 장보기 강조) → 꼭 지킬 것 → 레시피(접힘) → 출처(접힘) */
+:root{
+  --bg:#FFFFFF;--ink:#222222;--muted:#6B6B6B;
+  --line:#E2C74A;--head:#FFD93B;--head-ink:#3A2E00;--label:#FFF3B0;--cell:#FFFFFF;--soft:#FFFBE6;
+  --sat:#1F5FD1;--sun:#E0322B;--plus:#1F5FD1;--prev:#1E9447;--care:#EE7A12;
+  --f-cute:"Jua","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --f-body:"Nanum Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17160F;--ink:#F1EEDF;--muted:#B5AF97;--line:#7A6A1E;--head:#8C7514;--head-ink:#FFF6CC;--label:#2E2915;--cell:#1F1D14;--soft:#25221A;
+  --sat:#7FA8FF;--sun:#FF7F78;--plus:#7FA8FF;--prev:#5FD08A;--care:#FFAA5C;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17160F;--ink:#F1EEDF;--muted:#B5AF97;--line:#7A6A1E;--head:#8C7514;--head-ink:#FFF6CC;--label:#2E2915;--cell:#1F1D14;--soft:#25221A;
+  --sat:#7FA8FF;--sun:#FF7F78;--plus:#7FA8FF;--prev:#5FD08A;--care:#FFAA5C;color-scheme:dark}
+
+:root{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='150'%3E%3Ctext x='115' y='80' text-anchor='middle' transform='rotate(-22 115 75)' font-family='sans-serif' font-size='17' font-weight='700' fill='%233A2E00' fill-opacity='0.10'%3E@youbean.ko%3C/text%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='150'%3E%3Ctext x='115' y='80' text-anchor='middle' transform='rotate(-22 115 75)' font-family='sans-serif' font-size='17' font-weight='700' fill='%23FFF6CC' fill-opacity='0.10'%3E@youbean.ko%3C/text%3E%3C/svg%3E")}}
+:root[data-theme="dark"]{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='150'%3E%3Ctext x='115' y='80' text-anchor='middle' transform='rotate(-22 115 75)' font-family='sans-serif' font-size='17' font-weight='700' fill='%23FFF6CC' fill-opacity='0.10'%3E@youbean.ko%3C/text%3E%3C/svg%3E")}
+*{box-sizing:border-box;border-radius:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-cute);font-weight:400;margin:0}
+a{color:var(--plus)}
+:focus-visible{outline:2px solid var(--care);outline-offset:1px}
+
+header{position:relative}
+header h1{font-size:21px;line-height:1.25;text-wrap:balance;word-break:keep-all;padding-right:84px}
+header .wk{display:block;margin-top:2px;font-size:12px;font-weight:800;color:var(--care)}
+header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+header .ig{position:absolute;top:2px;right:0;font-size:12px;font-weight:800;color:var(--muted);text-decoration:none}
+.narrow,.wide-wrap{position:relative}
+.narrow::after,.wide-wrap::after{content:"";position:absolute;inset:0;background-image:var(--wm);background-repeat:repeat;pointer-events:none;z-index:1}
+footer .cr{display:block;margin-top:6px;font-weight:800}
+footer .cr a{color:inherit}
+.legend{margin-top:8px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:2px 12px}
+.sym-plus{color:var(--plus);font-weight:800}.sym-prev{color:var(--prev);font-weight:800}.sym-care{color:var(--care);font-weight:800}
+
+/* 식단표 */
+table.menu{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px;background:var(--cell)}
+table.menu th,table.menu td{border:1px solid var(--line);text-align:center;vertical-align:middle}
+table.menu thead th{background:var(--head);color:var(--head-ink);font-family:var(--f-cute);font-weight:400;font-size:17px;padding:3px 2px}
+table.menu thead th small{display:block;font-family:var(--f-body);font-size:11px;font-weight:700;line-height:1.1}
+table.menu thead th small.ns{color:var(--care);font-size:10px;margin-top:1px}
+table.menu thead th.sat{color:var(--sat)} table.menu thead th.sun{color:var(--sun)}
+table.menu thead th.today{outline:3px solid var(--care);outline-offset:-3px}
+table.menu tbody th{background:var(--label);font-family:var(--f-cute);font-weight:400;font-size:13px;line-height:1.2;padding:3px 1px}
+table.menu col.lab{width:40px}
+table.menu td{padding:5px 1px;font-size:12px;line-height:1.45;word-break:keep-all}
+table.menu td .it{display:block;white-space:nowrap}
+table.menu td .only{display:inline-block;position:relative;z-index:2;margin:0 0 3px;padding:1px 6px;font-size:10.5px;font-weight:800;line-height:1.4;color:var(--head-ink);background:var(--head);border:1px solid var(--line)}
+table.menu td .dess{display:block;color:var(--muted)}
+table.menu td .plus{display:block;color:var(--plus);font-size:11.5px}
+table.menu td button{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--line)}
+table.menu td button:hover{color:var(--care)}
+table.menu td button:focus-visible{outline:2px solid var(--care)}
+.narrow table.menu + table.menu{margin-top:10px}
+.wide-wrap{display:none}
+@media (min-width:780px){.wide-wrap{display:block}.narrow{display:none}
+  table.menu td{font-size:13.5px;padding:6px 4px} table.menu tbody th{font-size:15px} table.menu col.lab{width:64px}}
+
+section{margin-top:26px}
+.bar{background:var(--head);color:var(--head-ink);padding:5px 12px;font-family:var(--f-cute);font-size:19px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bar small{font-family:var(--f-body);font-size:12px;font-weight:700}
+
+/* 장보기 */
+.trips{display:grid;grid-template-columns:1fr;border-left:1px solid var(--line);border-top:1px solid var(--line);margin-top:-1px}
+@media (min-width:780px){.trips{grid-template-columns:1fr 1fr}}
+.trip{border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cell);padding:8px 12px}
+.trip h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.trip h3 em{font-style:normal;font-family:var(--f-body);font-size:12px;font-weight:800;color:var(--care)}
+.trip.on{background:var(--soft);box-shadow:inset 4px 0 0 var(--care)}
+.trip.off{opacity:.6}
+.trip ul{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:14px}
+.trip li{break-inside:avoid;font-size:13.5px;padding:1px 0}
+.trip label{display:flex;gap:6px;align-items:flex-start;cursor:pointer}
+.trip input{margin:3px 0 0;accent-color:var(--care)}
+.trip input:checked + span{text-decoration:line-through;color:var(--muted)}
+.trip .g{column-span:all;font-size:11.5px;font-weight:800;color:var(--muted);margin-top:4px}
+.prep{border:1px solid var(--line);border-top:none;background:var(--cell);padding:8px 12px;font-size:13.5px}
+.prep b{font-family:var(--f-cute);font-weight:400;font-size:15px}
+.prep ul{margin:4px 0 0;padding-left:18px}
+
+/* 꼭 지킬 것 */
+ul.must{margin:0;padding:8px 12px 8px 30px;border:1px solid var(--line);border-top:none;background:var(--cell);font-size:13.5px}
+ul.must li{margin:2px 0}
+ul.must li.care::marker{color:var(--care)}
+
+/* 레시피 */
+.recipes{display:grid;grid-template-columns:1fr;border-left:1px solid var(--line);margin-top:-1px}
+@media (min-width:780px){.recipes{grid-template-columns:1fr 1fr}}
+details.rc{border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cell);scroll-margin-top:10px;min-width:0}
+details.rc summary{list-style:none;cursor:pointer;padding:7px 12px;font-family:var(--f-cute);font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+details.rc summary::-webkit-details-marker{display:none}
+details.rc summary span{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:700}
+details.rc summary::after{content:"+";color:var(--muted);font-family:var(--f-body)}
+details.rc[open] summary::after{content:"−"}
+details.rc[open]{background:var(--soft)}
+details.rc.flash{outline:3px solid var(--care);outline-offset:-3px}
+.rb{padding:0 12px 10px;font-size:13.5px}
+.rb p{margin:0}
+.rb ol{margin:4px 0 0;padding-left:20px}
+.rb .add{color:var(--plus);margin-top:4px}
+
+details.src{margin-top:26px;font-size:12.5px;color:var(--muted)}
+details.src summary{cursor:pointer;font-weight:800}
+details.src ol{padding-left:18px;margin:6px 0 0}
+details.src li{margin-bottom:4px}
+footer{margin-top:16px;font-size:12px;color:var(--muted);border-top:2px solid var(--line);padding-top:10px}
+
+/* 주차 토글·지난 식단표 */
+table.menu td a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--line)}
+table.menu td a:hover{color:var(--care)}
+.weekbar{margin-top:14px}
+details.past{margin-top:26px;border:1px solid var(--line)}
+details.past>summary{cursor:pointer;list-style:none;background:var(--label);padding:8px 12px;font-family:var(--f-cute);font-size:18px;display:flex;justify-content:space-between;gap:8px}
+details.past>summary::-webkit-details-marker{display:none}
+details.past>summary::after{content:"+"}
+details.past[open]>summary::after{content:"−"}
+.past-body{padding:0 8px 10px}
+.past-body section{margin-top:14px}
+.past-body p.perma{margin:10px 0 0;font-size:13px}
+nav.arch ul{list-style:none;margin:0;padding:8px 12px;border:1px solid var(--line);border-top:none;background:var(--cell);font-size:14px}
+nav.arch li{padding:2px 0}
+details.rc summary h3{margin:0;margin-right:auto}
+details.rc summary h3{font-size:16px}
