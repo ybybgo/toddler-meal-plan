@@ -124,3 +124,16 @@ nav.arch ul{list-style:none;margin:0;padding:8px 12px;border:1px solid var(--lin
 nav.arch li{padding:2px 0}
 details.rc summary h3{margin:0;margin-right:auto}
 details.rc summary h3{font-size:16px}
+
+/* 주차 테마: 크리스마스 (data/weeks/*.json "theme":"xmas") */
+:root[data-wk="xmas"]{--line:#2E7D4F;--head:#C62828;--head-ink:#FFFFFF;--label:#FDECEC;--soft:#EEF7F0;--care:#C62828;--prev:#2E7D4F}
+@media (prefers-color-scheme: dark){:root[data-wk="xmas"]:not([data-theme="light"]){--line:#3E8E5E;--head:#8E1B1B;--head-ink:#FFF1F1;--label:#2A1C1C;--soft:#18241C;--care:#FF8A80;--prev:#6FD39A}}
+:root[data-wk="xmas"][data-theme="dark"]{--line:#3E8E5E;--head:#8E1B1B;--head-ink:#FFF1F1;--label:#2A1C1C;--soft:#18241C;--care:#FF8A80;--prev:#6FD39A}
+:root[data-wk="xmas"] header{border-top:6px solid var(--head);box-shadow:0 6px 0 -3px var(--line) inset;padding-top:10px}
+.special ul,.news ul{margin:0;padding:8px 12px 8px 30px;border:1px solid var(--line);border-top:none;background:var(--soft);font-size:13.5px}
+.special li,.news li{margin:3px 0}
+.special li b{display:inline-block;min-width:34px;color:var(--care)}
+.special li small{display:block;color:var(--muted);font-size:12px}
+.news{margin-top:14px}
+:root[data-wk="xmas"] table.menu thead th.sat,:root[data-wk="xmas"] table.menu thead th.sat small{color:#CFE3FF}
+:root[data-wk="xmas"] table.menu thead th.sun,:root[data-wk="xmas"] table.menu thead th.sun small{color:#FFE08A}
