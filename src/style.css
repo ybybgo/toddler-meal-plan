@@ -137,3 +137,12 @@ details.rc summary h3{font-size:16px}
 .news{margin-top:14px}
 :root[data-wk="xmas"] table.menu thead th.sat,:root[data-wk="xmas"] table.menu thead th.sat small{color:#CFE3FF}
 :root[data-wk="xmas"] table.menu thead th.sun,:root[data-wk="xmas"] table.menu thead th.sun small{color:#FFE08A}
+
+/* 주차 테마: 새해 (data/weeks/*.json "theme":"newyear") */
+:root[data-wk="newyear"]{--line:#C29A3A;--head:#1F2F5C;--head-ink:#FFE9A8;--label:#F4EED9;--soft:#FBF7E8;--care:#B23A1E;--prev:#1F5FA8}
+@media (prefers-color-scheme: dark){:root[data-wk="newyear"]:not([data-theme="light"]){--line:#8A6D2B;--head:#172347;--head-ink:#FFE9A8;--label:#262318;--soft:#1C1D26;--care:#FFA38C;--prev:#8FBDF5}}
+:root[data-wk="newyear"][data-theme="dark"]{--line:#8A6D2B;--head:#172347;--head-ink:#FFE9A8;--label:#262318;--soft:#1C1D26;--care:#FFA38C;--prev:#8FBDF5}
+:root[data-wk="newyear"] header{border-top:6px solid var(--head);box-shadow:0 6px 0 -3px var(--line) inset;padding-top:10px}
+:root[data-wk="newyear"] table.menu thead th.sat,:root[data-wk="newyear"] table.menu thead th.sat small{color:#CFE3FF}
+:root[data-wk="newyear"] table.menu thead th.sun,:root[data-wk="newyear"] table.menu thead th.sun small{color:#FFB9A8}
+:root[data-wk="newyear"] table.menu thead th small.ns{color:#FFD36B}
